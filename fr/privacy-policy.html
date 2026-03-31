@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politique de confidentialité — CleanerPhone</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --surface: #f5f5f7; --border: #d2d2d7;
+      --text: #1d1d1f; --muted: #6e6e73; --accent: #0071e3;
+      --accent-dark: #0058b0; --radius: 12px;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    header { background: rgba(255,255,255,0.85); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 800px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, #34aadc, #0071e3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo svg { width: 20px; height: 20px; fill: white; }
+    .header-title { font-size: 17px; font-weight: 600; color: var(--text); text-decoration: none; }
+    .header-nav { margin-left: auto; display: flex; gap: 20px; }
+    .header-nav a { font-size: 15px; color: var(--accent); text-decoration: none; }
+    .header-nav a:hover { text-decoration: underline; }
+    main { max-width: 800px; margin: 0 auto; padding: 48px 24px 80px; }
+    .page-header { margin-bottom: 40px; }
+    .page-header h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .page-header .meta { font-size: 14px; color: var(--muted); }
+    .intro-card { background: var(--surface); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 40px; border-left: 4px solid var(--accent); }
+    .intro-card p { font-size: 15px; color: var(--text); }
+    section { margin-bottom: 40px; }
+    section h2 { font-size: 22px; font-weight: 600; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    section h3 { font-size: 17px; font-weight: 600; margin: 20px 0 8px; }
+    p { margin-bottom: 12px; font-size: 15px; color: #3a3a3c; }
+    ul, ol { padding-left: 20px; margin-bottom: 12px; }
+    li { font-size: 15px; color: #3a3a3c; margin-bottom: 6px; }
+    .permission-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+    .permission-card { background: var(--surface); border-radius: var(--radius); padding: 16px; border: 1px solid var(--border); }
+    .permission-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .permission-card p { font-size: 13px; color: var(--muted); margin: 0; }
+    .highlight-box { background: #f0f7ff; border: 1px solid #b3d4f5; border-radius: var(--radius); padding: 16px 20px; margin: 16px 0; }
+    .highlight-box p { margin: 0; font-size: 14px; color: #003d82; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .contact-card { background: var(--surface); border-radius: var(--radius); padding: 24px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .contact-card .contact-row { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+    .contact-card .contact-row span:first-child { font-weight: 600; min-width: 60px; color: var(--muted); }
+    footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 600px) { .page-header h1 { font-size: 28px; } .permission-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm-7 13l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+    </div>
+    <a class="header-title" href="../index.html">CleanerPhone</a>
+    <nav class="header-nav">
+      <a href="support.html">Assistance</a>
+      <a href="../en/privacy-policy.html">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-header">
+    <h1>Politique de confidentialité</h1>
+    <p class="meta">Dernière mise à jour : 31 mars 2026</p>
+  </div>
+
+  <div class="intro-card">
+    <p>CleanerPhone a été conçu en tenant compte de votre vie privée. Tout le traitement s'effectue sur votre appareil. Nous ne vendons pas vos données personnelles et ne les partageons pas avec des tiers à des fins publicitaires.</p>
+  </div>
+
+  <section>
+    <h2>1. Aperçu général</h2>
+    <p>Cette politique de confidentialité explique comment CleanerPhone (« nous », « notre » ou « nos ») traite les informations lorsque vous utilisez notre application iOS. En utilisant CleanerPhone, vous acceptez les pratiques décrites dans cette politique.</p>
+    <p>CleanerPhone est une application utilitaire qui vous aide à nettoyer et organiser votre iPhone — notamment les contacts, photos, e-mails, événements du calendrier et fichiers. L'application demande l'accès à certaines données de l'appareil uniquement pour exécuter ces fonctions de nettoyage.</p>
+  </section>
+
+  <section>
+    <h2>2. Données auxquelles nous accédons</h2>
+    <p>Pour assurer ses fonctionnalités principales, CleanerPhone demande l'accès aux catégories de données suivantes sur l'appareil :</p>
+    <div class="permission-grid">
+      <div class="permission-card">
+        <h4>Contacts</h4>
+        <p>Accès en lecture et écriture pour trouver les doublons, fusionner des entrées et supprimer les contacts indésirables.</p>
+      </div>
+      <div class="permission-card">
+        <h4>Photos</h4>
+        <p>Accès en lecture et suppression à votre photothèque pour vous aider à retirer les images indésirables.</p>
+      </div>
+      <div class="permission-card">
+        <h4>Comptes e-mail</h4>
+        <p>Accès en lecture et suppression aux comptes Gmail, Outlook ou iCloud connectés pour la suppression groupée d'e-mails.</p>
+      </div>
+      <div class="permission-card">
+        <h4>Calendrier</h4>
+        <p>Accès en lecture et écriture pour supprimer les événements passés, les doublons et des calendriers entiers.</p>
+      </div>
+      <div class="permission-card">
+        <h4>Fichiers</h4>
+        <p>Accès au stockage de documents de votre appareil pour parcourir et supprimer les fichiers dont vous n'avez plus besoin.</p>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top: 20px;">
+      <p><strong>Sur l'appareil uniquement :</strong> Toutes les données auxquelles CleanerPhone accède sont traitées localement sur votre appareil. Vos contacts, photos, e-mails, événements du calendrier et fichiers ne sont jamais transmis à nos serveurs.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Données que nous collectons</h2>
+    <h3>3.1 Informations que nous ne collectons pas</h3>
+    <p>Nous ne collectons, ne stockons ni ne transmettons :</p>
+    <ul>
+      <li>Vos contacts ou données de carnet d'adresses</li>
+      <li>Vos photos ou vidéos</li>
+      <li>Le contenu de vos e-mails</li>
+      <li>Vos événements ou plannings de calendrier</li>
+      <li>Le contenu ou les noms de vos fichiers</li>
+      <li>Votre localisation précise</li>
+    </ul>
+    <h3>3.2 Analyses et diagnostics</h3>
+    <p>Nous pouvons collecter des analyses d'utilisation anonymisées et agrégées (p. ex. les fonctionnalités les plus utilisées, rapports de plantage) pour améliorer l'application. Ces données ne peuvent pas être utilisées pour vous identifier personnellement et n'incluent aucun contenu de votre appareil.</p>
+    <p>Vous pouvez désactiver la collecte de données analytiques dans les paramètres de l'application.</p>
+    <h3>3.3 Informations d'achat</h3>
+    <p>Si vous effectuez un abonnement ou un achat intégré, la transaction est entièrement gérée par Apple via l'App Store. Nous ne recevons ni ne stockons vos coordonnées bancaires. Nous pouvons recevoir un reçu de transaction d'Apple pour vérifier votre statut d'achat.</p>
+  </section>
+
+  <section>
+    <h2>4. Intégration des comptes e-mail</h2>
+    <p>La fonctionnalité de nettoyage des e-mails vous permet de connecter des comptes Gmail, Outlook ou iCloud. Dans ce cas :</p>
+    <ul>
+      <li>L'authentification est gérée via le flux OAuth officiel du fournisseur concerné (Google, Microsoft ou Apple).</li>
+      <li>Nous demandons les autorisations minimales nécessaires pour lister et supprimer des e-mails.</li>
+      <li>Les jetons d'accès sont stockés de manière sécurisée dans le trousseau de votre appareil et ne sont jamais transmis à nos serveurs.</li>
+      <li>Vous pouvez révoquer l'accès à tout moment via les paramètres de compte de l'application ou directement depuis les paramètres de sécurité de votre fournisseur e-mail.</li>
+    </ul>
+    <p>Le contenu des e-mails n'est lu que localement sur votre appareil pour afficher un aperçu et ne quitte jamais votre appareil.</p>
+  </section>
+
+  <section>
+    <h2>5. Services tiers</h2>
+    <p>CleanerPhone peut utiliser les services tiers suivants :</p>
+    <ul>
+      <li><strong>Apple App Store / StoreKit</strong> — pour la gestion des abonnements et achats.</li>
+      <li><strong>Google Sign-In / Gmail API</strong> — pour l'intégration du compte Gmail. Régi par la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">politique de confidentialité de Google</a>.</li>
+      <li><strong>Microsoft Identity / Outlook API</strong> — pour l'intégration du compte Outlook. Régi par la <a href="https://privacy.microsoft.com" target="_blank" rel="noopener noreferrer">politique de confidentialité de Microsoft</a>.</li>
+      <li><strong>Apple iCloud</strong> — pour l'intégration d'iCloud Mail. Régi par la <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">politique de confidentialité d'Apple</a>.</li>
+    </ul>
+    <p>Nous ne partageons pas vos données personnelles avec des réseaux publicitaires, des courtiers en données ou des sociétés d'analyse qui profilent les utilisateurs.</p>
+  </section>
+
+  <section>
+    <h2>6. Conservation et suppression des données</h2>
+    <p>Étant donné que CleanerPhone traite les données entièrement sur votre appareil, nous ne conservons pas de copies de vos données personnelles sur nos serveurs. La désinstallation de l'application supprime toutes les préférences d'application stockées localement et les données en cache de votre appareil.</p>
+    <p>Les jetons d'accès aux e-mails stockés dans votre trousseau sont supprimés lorsque vous déconnectez un compte dans l'application ou désinstallez l'application.</p>
+  </section>
+
+  <section>
+    <h2>7. Protection de la vie privée des enfants</h2>
+    <p>CleanerPhone n'est pas destiné aux enfants de moins de 13 ans. Nous ne collectons pas sciemment d'informations personnelles auprès d'enfants de moins de 13 ans. Si vous êtes parent ou tuteur et pensez que votre enfant nous a fourni des informations personnelles, veuillez nous contacter et nous les supprimerons rapidement.</p>
+  </section>
+
+  <section>
+    <h2>8. Vos droits</h2>
+    <p>Selon votre localisation, vous pouvez avoir le droit de :</p>
+    <ul>
+      <li>Accéder aux informations que nous détenons sur vous</li>
+      <li>Demander la correction ou la suppression de vos données</li>
+      <li>Vous opposer à certains traitements ou les restreindre</li>
+      <li>La portabilité des données</li>
+    </ul>
+    <p>Puisque nous ne stockons pas de données personnelles sur nos serveurs, la plupart de vos droits s'exercent directement sur votre appareil. Pour exercer vos droits ou poser des questions, contactez-nous à l'adresse ci-dessous.</p>
+  </section>
+
+  <section>
+    <h2>9. Modifications de cette politique</h2>
+    <p>Nous pouvons mettre à jour cette politique de confidentialité de temps à autre. Dans ce cas, nous mettrons à jour la date de « dernière mise à jour » en haut de cette page. Nous vous encourageons à consulter régulièrement cette politique. La poursuite de l'utilisation de l'application après des modifications constitue une acceptation de la politique mise à jour.</p>
+  </section>
+
+  <section>
+    <h2>10. Nous contacter</h2>
+    <p>Si vous avez des questions sur cette politique de confidentialité ou sur la façon dont nous traitons vos données, veuillez nous contacter :</p>
+    <div class="contact-card">
+      <div class="contact-row"><span>App</span><span>CleanerPhone</span></div>
+      <div class="contact-row"><span>E-mail</span><a href="mailto:ezequielbrrt@gmail.com">ezequielbrrt@gmail.com</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 CleanerPhone. Tous droits réservés. &nbsp;&middot;&nbsp; <a href="privacy-policy.html">Politique de confidentialité</a> &nbsp;&middot;&nbsp; <a href="support.html">Assistance</a></p>
+</footer>
+
+</body>
+</html>

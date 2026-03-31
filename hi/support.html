@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सहायता — CleanerPhone</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --surface: #f5f5f7; --border: #d2d2d7;
+      --text: #1d1d1f; --muted: #6e6e73; --accent: #0071e3;
+      --accent-dark: #0058b0; --radius: 12px;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    header { background: rgba(255,255,255,0.85); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 860px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, #34aadc, #0071e3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo svg { width: 20px; height: 20px; fill: white; }
+    .header-title { font-size: 17px; font-weight: 600; color: var(--text); text-decoration: none; }
+    .header-nav { margin-left: auto; display: flex; gap: 20px; }
+    .header-nav a { font-size: 15px; color: var(--accent); text-decoration: none; }
+    .header-nav a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(160deg, #e8f4fd 0%, #f5f5f7 60%); padding: 60px 24px; text-align: center; }
+    .hero h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+    .contact-btn { display: inline-block; background: var(--accent); color: #fff; font-size: 16px; font-weight: 500; padding: 12px 28px; border-radius: 980px; text-decoration: none; transition: background 0.2s; }
+    .contact-btn:hover { background: var(--accent-dark); }
+    .features-section { max-width: 860px; margin: 56px auto; padding: 0 24px; }
+    .features-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 24px; text-align: center; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .feature-card { background: var(--surface); border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); }
+    .feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .faq-section { max-width: 720px; margin: 0 auto 56px; padding: 0 24px; }
+    .faq-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 24px; text-align: center; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+    .faq-question { width: 100%; background: none; border: none; padding: 16px 20px; text-align: left; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-question:hover { background: var(--surface); }
+    .faq-question .chevron { flex-shrink: 0; transition: transform 0.2s; color: var(--muted); }
+    .faq-item.open .faq-question .chevron { transform: rotate(180deg); }
+    .faq-answer { display: none; padding: 0 20px 16px; font-size: 14px; color: #3a3a3c; line-height: 1.6; }
+    .faq-item.open .faq-answer { display: block; }
+    .contact-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 24px; }
+    .contact-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .contact-inner h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+    .contact-inner p { font-size: 16px; color: var(--muted); margin-bottom: 32px; }
+    .contact-options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; }
+    .contact-option { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .contact-option h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .contact-option p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .contact-option a { display: inline-block; background: var(--accent); color: #fff; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 980px; text-decoration: none; }
+    .contact-option a:hover { background: var(--accent-dark); }
+    footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    a { color: var(--accent); }
+    @media (max-width: 600px) { .hero h1 { font-size: 30px; } .hero p { font-size: 16px; } .contact-options { grid-template-columns: 1fr; } .features-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm-7 13l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+    </div>
+    <a class="header-title" href="../index.html">CleanerPhone</a>
+    <nav class="header-nav">
+      <a href="privacy-policy.html">गोपनीयता नीति</a>
+      <a href="../en/support.html">English</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>हम कैसे मदद कर सकते हैं?</h1>
+  <p>सामान्य प्रश्नों के उत्तर खोजें या सीधे हमसे संपर्क करें — हम मदद करने के लिए खुश हैं।</p>
+  <a class="contact-btn" href="mailto:support@cleanerphone.app">सहायता से संपर्क करें</a>
+</section>
+
+<section class="features-section">
+  <h2>CleanerPhone क्या कर सकता है</h2>
+  <div class="features-grid">
+    <div class="feature-card"><h3>डुप्लिकेट संपर्क</h3><p>सटीक और फ़ज़ी मिलान का उपयोग करके डुप्लिकेट संपर्क प्रविष्टियां खोजें और मर्ज करें। सेकंडों में अपनी एड्रेस बुक साफ करें।</p></div>
+    <div class="feature-card"><h3>संपर्क हटाएं</h3><p>अवांछित संपर्कों को बल्क में खोजें, चुनें और हटाएं। पुराने नंबर और पुरानी प्रविष्टियां — हटा दी गईं।</p></div>
+    <div class="feature-card"><h3>फ़ोटो हटाएं</h3><p>अपनी फ़ोटो लाइब्रेरी को ग्रिड, लिस्ट या कार्ड व्यू में ब्राउज़ करें और जल्दी से वे फ़ोटो हटाएं जिनकी आपको अब आवश्यकता नहीं है।</p></div>
+    <div class="feature-card"><h3>ईमेल हटाएं</h3><p>Gmail, Outlook, या iCloud कनेक्ट करें और बैच डिलीशन से पुराने, जंक और अवांछित ईमेल साफ करें।</p></div>
+    <div class="feature-card"><h3>कैलेंडर साफ करें</h3><p>पुराने इवेंट साफ करें, पूरे कैलेंडर हटाएं और आसानी से डुप्लिकेट प्रविष्टियां हटाएं।</p></div>
+    <div class="feature-card"><h3>फ़ाइलें साफ करें</h3><p>अपने डिवाइस की फ़ाइलें ब्राउज़ करें और जो आपको नहीं चाहिए उसे हटाएं। आपके दस्तावेज़ संग्रहण तक पूर्ण पहुंच।</p></div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <h2>अक्सर पूछे जाने वाले प्रश्न</h2>
+
+  <div class="faq-item open">
+    <button class="faq-question" onclick="toggleFaq(this)">क्या मेरा डेटा सुरक्षित है? क्या CleanerPhone कुछ अपलोड करता है?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">सभी प्रसंस्करण पूरी तरह से आपके डिवाइस पर होता है। CleanerPhone कभी भी आपके संपर्क, फ़ोटो, ईमेल, कैलेंडर इवेंट या फ़ाइलें हमारे सर्वर पर प्रसारित नहीं करता है। आपका डेटा हर समय आपके iPhone पर रहता है। अधिक जानकारी के लिए, हमारी <a href="privacy-policy.html">गोपनीयता नीति</a> देखें।</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">डुप्लिकेट संपर्क पहचान कैसे काम करती है?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone दो तरीकों का उपयोग करके आपकी एड्रेस बुक में डुप्लिकेट खोजता है: <strong>सटीक मिलान</strong> (समान नाम या फ़ोन नंबर) और <strong>फ़ज़ी मिलान</strong> (समान नाम, मामूली वर्तनी अंतर, या साझा संपर्क विवरण)। मर्ज करने से पहले आप प्रत्येक समूह की समीक्षा कर सकते हैं, इसलिए आप पूर्ण नियंत्रण में रहते हैं।</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">कौन से ईमेल प्रदाता समर्थित हैं?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone <strong>Gmail</strong>, <strong>Outlook / Microsoft 365</strong>, और <strong>iCloud Mail</strong> का समर्थन करता है। आप एकाधिक खाते कनेक्ट कर सकते हैं और उन्हें एकल दृश्य से प्रबंधित कर सकते हैं। प्रमाणीकरण प्रत्येक प्रदाता के आधिकारिक OAuth प्रवाह का उपयोग करता है — आपका पासवर्ड ऐप द्वारा कभी नहीं देखा या संग्रहीत नहीं किया जाता है।</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">क्या मैं CleanerPhone से हटाई गई चीज़ें रिकवर कर सकता हूं?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer"><strong>फ़ोटो:</strong> हटाई गई फ़ोटो आपके iPhone के "हाल ही में हटाई गई" एल्बम में जाती हैं और Photos ऐप से 30 दिनों के भीतर रिकवर की जा सकती हैं।<br><br><strong>संपर्क:</strong> हटाए गए संपर्क iCloud.com के माध्यम से रिकवर हो सकते हैं यदि आपके पास iCloud Contacts sync सक्षम है (एक छोटी विंडो के भीतर)।<br><br><strong>ईमेल:</strong> हटाए गए ईमेल आपके प्रदाता के ट्रैश फ़ोल्डर में चले जाते हैं और आमतौर पर वहां से रिकवर किए जा सकते हैं।<br><br><strong>कैलेंडर इवेंट और फ़ाइलें:</strong> ये डिलीशन स्थायी हो सकते हैं। हम हमेशा बल्क डिलीट की पुष्टि करने से पहले अपनी चयन की सावधानीपूर्वक समीक्षा करने की सलाह देते हैं।</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">CleanerPhone को मेरे संपर्क / फ़ोटो / कैलेंडर तक पहुंच की आवश्यकता क्यों है?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">प्रत्येक अनुमति केवल उस सुविधा के लिए आवश्यक है जिसे वह संचालित करती है। उदाहरण के लिए, डुप्लिकेट खोजने और प्रविष्टियां हटाने के लिए Contacts एक्सेस की आवश्यकता है; आपकी छवियों को प्रदर्शित करने और हटाने के लिए Photos एक्सेस की आवश्यकता है। आप अपने iPhone पर <strong>सेटिंग्स &rsaquo; गोपनीयता और सुरक्षा</strong> में प्रत्येक अनुमति को व्यक्तिगत रूप से दे या रद्द कर सकते हैं। संबंधित अनुमति के बिना सुविधाएं अनुपलब्ध होंगी।</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">मैं अपनी सदस्यता कैसे रद्द करूं?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">सदस्यताएं पूरी तरह से Apple द्वारा प्रबंधित की जाती हैं। रद्द करने के लिए:<br><br>1. अपने iPhone पर <strong>सेटिंग्स</strong> ऐप खोलें।<br>2. शीर्ष पर अपना नाम टैप करें &rarr; <strong>सदस्यताएं</strong>।<br>3. <strong>CleanerPhone</strong> खोजें और <strong>सदस्यता रद्द करें</strong> टैप करें।<br><br>आप मौजूदा बिलिंग अवधि के अंत तक पहुंच बनाए रखेंगे। धनवापसी अनुरोधों के लिए, कृपया सीधे Apple Support से संपर्क करें।</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">CleanerPhone मेरे डुप्लिकेट नहीं पहचान रहा / अपेक्षित रूप से काम नहीं कर रहा।<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">निम्नलिखित चरण आज़माएं:<br><br>1. सुनिश्चित करें कि CleanerPhone के पास आवश्यक अनुमतियां हैं (<strong>सेटिंग्स &rsaquo; गोपनीयता और सुरक्षा</strong> जांचें)।<br>2. ऐप को फ़ोर्स-क्विट करें और पुनः लॉन्च करें।<br>3. अपना iPhone रीस्टार्ट करें और ऐप फिर से खोलें।<br>4. सुनिश्चित करें कि आपका iOS अद्यतित है।<br><br>यदि समस्या बनी रहती है, तो कृपया <a href="mailto:support@cleanerphone.app">support@cleanerphone.app</a> पर हमसे संपर्क करें और बताएं कि क्या हुआ और आपका iOS संस्करण।</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">मैं ईमेल खाता कैसे डिस्कनेक्ट करूं?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone खोलें और <strong>ईमेल</strong> अनुभाग पर जाएं। वह खाता टैप करें जिसे आप हटाना चाहते हैं, फिर <strong>खाता डिस्कनेक्ट करें</strong> चुनें। यह आपके डिवाइस से एक्सेस टोकन हटाता है। आप अपने ईमेल प्रदाता की सुरक्षा सेटिंग्स (Google, Microsoft, या Apple ID) से भी किसी भी समय पहुंच रद्द कर सकते हैं।</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">कौन सा iOS संस्करण आवश्यक है?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone के लिए <strong>iOS 16.0 या बाद का संस्करण</strong> आवश्यक है। सर्वोत्तम अनुभव के लिए, हम अनुशंसा करते हैं कि आप अपने iPhone को iOS के नवीनतम संस्करण में अपडेट रखें।</div>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="contact-inner">
+    <h2>अभी भी मदद चाहिए?</h2>
+    <p>हम एक छोटी टीम हैं और हर संदेश पढ़ते हैं। हमसे संपर्क करें और हम जल्द से जल्द आपको जवाब देंगे।</p>
+    <div class="contact-options">
+      <div class="contact-option"><h3>ईमेल सहायता</h3><p>हमें एक संदेश भेजें और हम 1–2 कार्य दिवसों के भीतर जवाब देंगे।</p><a href="mailto:support@cleanerphone.app">ईमेल भेजें</a></div>
+      <div class="contact-option"><h3>गोपनीयता प्रश्न</h3><p>आपके डेटा या हमारी गोपनीयता प्रथाओं के बारे में प्रश्न।</p><a href="mailto:privacy@cleanerphone.app">गोपनीयता से संपर्क करें</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 CleanerPhone. सर्वाधिकार सुरक्षित। &nbsp;&middot;&nbsp; <a href="privacy-policy.html">गोपनीयता नीति</a> &nbsp;&middot;&nbsp; <a href="support.html">सहायता</a></p>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    btn.closest('.faq-item').classList.toggle('open');
+  }
+</script>
+</body>
+</html>

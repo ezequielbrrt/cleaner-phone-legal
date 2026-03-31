@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고객지원 — CleanerPhone</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --surface: #f5f5f7; --border: #d2d2d7;
+      --text: #1d1d1f; --muted: #6e6e73; --accent: #0071e3;
+      --accent-dark: #0058b0; --radius: 12px;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    header { background: rgba(255,255,255,0.85); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 860px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, #34aadc, #0071e3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo svg { width: 20px; height: 20px; fill: white; }
+    .header-title { font-size: 17px; font-weight: 600; color: var(--text); text-decoration: none; }
+    .header-nav { margin-left: auto; display: flex; gap: 20px; }
+    .header-nav a { font-size: 15px; color: var(--accent); text-decoration: none; }
+    .header-nav a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(160deg, #e8f4fd 0%, #f5f5f7 60%); padding: 60px 24px; text-align: center; }
+    .hero h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+    .contact-btn { display: inline-block; background: var(--accent); color: #fff; font-size: 16px; font-weight: 500; padding: 12px 28px; border-radius: 980px; text-decoration: none; transition: background 0.2s; }
+    .contact-btn:hover { background: var(--accent-dark); }
+    .features-section { max-width: 860px; margin: 56px auto; padding: 0 24px; }
+    .features-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 24px; text-align: center; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .feature-card { background: var(--surface); border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); }
+    .feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .faq-section { max-width: 720px; margin: 0 auto 56px; padding: 0 24px; }
+    .faq-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 24px; text-align: center; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+    .faq-question { width: 100%; background: none; border: none; padding: 16px 20px; text-align: left; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-question:hover { background: var(--surface); }
+    .faq-question .chevron { flex-shrink: 0; transition: transform 0.2s; color: var(--muted); }
+    .faq-item.open .faq-question .chevron { transform: rotate(180deg); }
+    .faq-answer { display: none; padding: 0 20px 16px; font-size: 14px; color: #3a3a3c; line-height: 1.6; }
+    .faq-item.open .faq-answer { display: block; }
+    .contact-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 24px; }
+    .contact-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .contact-inner h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+    .contact-inner p { font-size: 16px; color: var(--muted); margin-bottom: 32px; }
+    .contact-options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; }
+    .contact-option { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .contact-option h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .contact-option p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .contact-option a { display: inline-block; background: var(--accent); color: #fff; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 980px; text-decoration: none; }
+    .contact-option a:hover { background: var(--accent-dark); }
+    footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    a { color: var(--accent); }
+    @media (max-width: 600px) { .hero h1 { font-size: 30px; } .hero p { font-size: 16px; } .contact-options { grid-template-columns: 1fr; } .features-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm-7 13l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+    </div>
+    <a class="header-title" href="../index.html">CleanerPhone</a>
+    <nav class="header-nav">
+      <a href="privacy-policy.html">개인정보 처리방침</a>
+      <a href="../en/support.html">English</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>어떻게 도와드릴까요?</h1>
+  <p>자주 묻는 질문의 답변을 찾거나 직접 문의하세요 — 기꺼이 도와드리겠습니다.</p>
+  <a class="contact-btn" href="mailto:support@cleanerphone.app">고객지원 문의</a>
+</section>
+
+<section class="features-section">
+  <h2>CleanerPhone이 할 수 있는 것</h2>
+  <div class="features-grid">
+    <div class="feature-card"><h3>중복 연락처</h3><p>정확한 매칭과 유사 매칭을 사용하여 중복 연락처 항목을 찾고 병합합니다. 몇 초 만에 주소록을 정리하세요.</p></div>
+    <div class="feature-card"><h3>연락처 삭제</h3><p>원하지 않는 연락처를 검색, 선택하여 일괄 삭제합니다. 오래된 번호와 불필요한 항목 — 제거됩니다.</p></div>
+    <div class="feature-card"><h3>사진 삭제</h3><p>그리드, 목록 또는 카드 뷰로 사진 라이브러리를 탐색하고 더 이상 필요 없는 사진을 빠르게 삭제합니다.</p></div>
+    <div class="feature-card"><h3>이메일 삭제</h3><p>Gmail, Outlook 또는 iCloud를 연결하고 일괄 삭제로 오래된 이메일, 스팸 및 불필요한 이메일을 정리합니다.</p></div>
+    <div class="feature-card"><h3>캘린더 정리</h3><p>지난 이벤트를 지우고, 전체 캘린더를 삭제하고, 중복 항목을 쉽게 제거합니다.</p></div>
+    <div class="feature-card"><h3>파일 정리</h3><p>기기의 파일을 탐색하고 필요 없는 것을 삭제합니다. 문서 저장소에 완전한 접근.</p></div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <h2>자주 묻는 질문</h2>
+
+  <div class="faq-item open">
+    <button class="faq-question" onclick="toggleFaq(this)">내 데이터는 안전한가요? CleanerPhone이 무언가를 업로드하나요?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">모든 처리는 귀하의 기기에서만 이루어집니다. CleanerPhone은 귀하의 연락처, 사진, 이메일, 캘린더 이벤트 또는 파일을 당사 서버로 절대 전송하지 않습니다. 귀하의 데이터는 항상 iPhone에 남아 있습니다. 자세한 내용은 당사의 <a href="privacy-policy.html">개인정보 처리방침</a>을 참조하세요.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">중복 연락처 감지는 어떻게 작동하나요?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone은 두 가지 방법을 사용하여 주소록에서 중복을 검사합니다: <strong>정확한 매칭</strong>(동일한 이름 또는 전화번호)과 <strong>유사 매칭</strong>(비슷한 이름, 약간의 철자 차이 또는 공유된 연락처 세부 정보). 병합하기 전에 각 그룹을 검토할 수 있으므로 완전한 제어권을 유지합니다.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">어떤 이메일 제공업체가 지원되나요?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone은 <strong>Gmail</strong>, <strong>Outlook / Microsoft 365</strong> 및 <strong>iCloud Mail</strong>을 지원합니다. 여러 계정을 연결하고 단일 뷰에서 관리할 수 있습니다. 인증은 각 제공업체의 공식 OAuth 흐름을 사용합니다 — 귀하의 비밀번호는 앱에서 보거나 저장하지 않습니다.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">CleanerPhone으로 삭제한 항목을 복구할 수 있나요?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer"><strong>사진:</strong> 삭제된 사진은 iPhone의 "최근 삭제된 항목" 앨범으로 이동하며 사진 앱에서 30일 이내에 복구할 수 있습니다.<br><br><strong>연락처:</strong> iCloud 연락처 동기화가 활성화되어 있다면 삭제된 연락처는 iCloud.com을 통해 복구할 수 있습니다(짧은 기간 내).<br><br><strong>이메일:</strong> 삭제된 이메일은 제공업체의 휴지통 폴더로 이동하며 거기서 복구할 수 있습니다.<br><br><strong>캘린더 이벤트 및 파일:</strong> 이러한 삭제는 영구적일 수 있습니다. 일괄 삭제를 확인하기 전에 항상 선택 항목을 주의 깊게 검토할 것을 권장합니다.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">CleanerPhone이 연락처 / 사진 / 캘린더에 접근해야 하는 이유는 무엇인가요?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">각 권한은 해당 기능을 수행하는 데만 필요합니다. 예를 들어, 중복을 찾고 항목을 삭제하려면 연락처 접근이 필요하고, 이미지를 표시하고 삭제하려면 사진 접근이 필요합니다. iPhone의 <strong>설정 &rsaquo; 개인정보 보호 및 보안</strong>에서 각 권한을 개별적으로 허용하거나 취소할 수 있습니다. 관련 권한이 없는 기능은 사용할 수 없습니다.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">구독을 어떻게 취소하나요?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">구독은 전적으로 Apple이 관리합니다. 취소하려면:<br><br>1. iPhone에서 <strong>설정</strong> 앱을 엽니다.<br>2. 상단의 이름을 탭하세요 &rarr; <strong>구독</strong>.<br>3. <strong>CleanerPhone</strong>을 찾아 <strong>구독 취소</strong>를 탭하세요.<br><br>현재 청구 기간이 끝날 때까지 접근 권한을 유지합니다. 환불 요청은 Apple 지원에 직접 문의하세요.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">CleanerPhone이 중복을 감지하지 못하거나 예상대로 작동하지 않습니다.<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">다음 단계를 시도해 보세요:<br><br>1. CleanerPhone에 필요한 권한이 있는지 확인하세요(<strong>설정 &rsaquo; 개인정보 보호 및 보안</strong> 확인).<br>2. 앱을 강제 종료하고 다시 실행하세요.<br>3. iPhone을 재시작하고 앱을 다시 여세요.<br>4. iOS가 최신 상태인지 확인하세요.<br><br>문제가 지속되면 무슨 일이 일어났는지와 iOS 버전을 설명하여 <a href="mailto:support@cleanerphone.app">support@cleanerphone.app</a>으로 문의해 주세요.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">이메일 계정을 어떻게 연결 해제하나요?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone을 열고 <strong>이메일</strong> 섹션으로 이동합니다. 제거하려는 계정을 탭하고 <strong>계정 연결 해제</strong>를 선택합니다. 이렇게 하면 기기에서 액세스 토큰이 제거됩니다. 이메일 제공업체의 보안 설정(Google, Microsoft 또는 Apple ID)에서도 언제든지 접근을 취소할 수 있습니다.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">어떤 iOS 버전이 필요한가요?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone은 <strong>iOS 16.0 이상</strong>이 필요합니다. 최상의 경험을 위해 iPhone을 최신 iOS 버전으로 유지하는 것을 권장합니다.</div>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="contact-inner">
+    <h2>아직 도움이 필요하신가요?</h2>
+    <p>저희는 소규모 팀으로 모든 메시지를 읽습니다. 문의해 주시면 최대한 빨리 답변 드리겠습니다.</p>
+    <div class="contact-options">
+      <div class="contact-option"><h3>이메일 지원</h3><p>메시지를 보내주시면 1~2 영업일 내에 답변 드립니다.</p><a href="mailto:support@cleanerphone.app">이메일 보내기</a></div>
+      <div class="contact-option"><h3>개인정보 문의</h3><p>귀하의 데이터 또는 당사의 개인정보 보호 관행에 대한 질문.</p><a href="mailto:privacy@cleanerphone.app">개인정보팀 문의</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 CleanerPhone. 모든 권리 보유. &nbsp;&middot;&nbsp; <a href="privacy-policy.html">개인정보 처리방침</a> &nbsp;&middot;&nbsp; <a href="support.html">고객지원</a></p>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    btn.closest('.faq-item').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
