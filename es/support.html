@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soporte — CleanerPhone</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --surface: #f5f5f7; --border: #d2d2d7;
+      --text: #1d1d1f; --muted: #6e6e73; --accent: #0071e3;
+      --accent-dark: #0058b0; --radius: 12px;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    header { background: rgba(255,255,255,0.85); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 860px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, #34aadc, #0071e3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo svg { width: 20px; height: 20px; fill: white; }
+    .header-title { font-size: 17px; font-weight: 600; color: var(--text); text-decoration: none; }
+    .header-nav { margin-left: auto; display: flex; gap: 20px; }
+    .header-nav a { font-size: 15px; color: var(--accent); text-decoration: none; }
+    .header-nav a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(160deg, #e8f4fd 0%, #f5f5f7 60%); padding: 60px 24px; text-align: center; }
+    .hero h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+    .contact-btn { display: inline-block; background: var(--accent); color: #fff; font-size: 16px; font-weight: 500; padding: 12px 28px; border-radius: 980px; text-decoration: none; transition: background 0.2s; }
+    .contact-btn:hover { background: var(--accent-dark); }
+    .features-section { max-width: 860px; margin: 56px auto; padding: 0 24px; }
+    .features-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 24px; text-align: center; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .feature-card { background: var(--surface); border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); }
+    .feature-card .icon { font-size: 28px; margin-bottom: 10px; }
+    .feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .faq-section { max-width: 720px; margin: 0 auto 56px; padding: 0 24px; }
+    .faq-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 24px; text-align: center; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+    .faq-question { width: 100%; background: none; border: none; padding: 16px 20px; text-align: left; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-question:hover { background: var(--surface); }
+    .faq-question .chevron { flex-shrink: 0; transition: transform 0.2s; color: var(--muted); }
+    .faq-item.open .faq-question .chevron { transform: rotate(180deg); }
+    .faq-answer { display: none; padding: 0 20px 16px; font-size: 14px; color: #3a3a3c; line-height: 1.6; }
+    .faq-item.open .faq-answer { display: block; }
+    .contact-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 24px; }
+    .contact-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .contact-inner h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+    .contact-inner p { font-size: 16px; color: var(--muted); margin-bottom: 32px; }
+    .contact-options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; }
+    .contact-option { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .contact-option .icon { font-size: 24px; margin-bottom: 8px; }
+    .contact-option h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .contact-option p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .contact-option a { display: inline-block; background: var(--accent); color: #fff; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 980px; text-decoration: none; }
+    .contact-option a:hover { background: var(--accent-dark); }
+    footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    a { color: var(--accent); }
+    @media (max-width: 600px) { .hero h1 { font-size: 30px; } .hero p { font-size: 16px; } .contact-options { grid-template-columns: 1fr; } .features-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm-7 13l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+    </div>
+    <a class="header-title" href="../index.html">CleanerPhone</a>
+    <nav class="header-nav">
+      <a href="privacy-policy.html">Política de Privacidad</a>
+      <a href="../en/support.html">English</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>¿Cómo podemos ayudarte?</h1>
+  <p>Encuentra respuestas a preguntas frecuentes o contáctanos directamente — estamos encantados de ayudar.</p>
+  <a class="contact-btn" href="mailto:support@cleanerphone.app">Contactar soporte</a>
+</section>
+
+<section class="features-section">
+  <h2>Qué puede hacer CleanerPhone</h2>
+  <div class="features-grid">
+    <div class="feature-card"><div class="icon">👥</div><h3>Contactos duplicados</h3><p>Encuentra y fusiona entradas de contactos duplicadas con coincidencia exacta y aproximada. Limpia tu agenda en segundos.</p></div>
+    <div class="feature-card"><div class="icon">🗑️</div><h3>Eliminar contactos</h3><p>Busca, selecciona y elimina contactos no deseados en lote. Números viejos y entradas obsoletas — eliminados.</p></div>
+    <div class="feature-card"><div class="icon">📷</div><h3>Eliminar fotos</h3><p>Explora tu biblioteca de fotos en vista de cuadrícula, lista o tarjeta y elimina rápidamente las fotos que ya no necesitas.</p></div>
+    <div class="feature-card"><div class="icon">📧</div><h3>Eliminar correos</h3><p>Conecta Gmail, Outlook o iCloud y elimina correos antiguos, basura y no deseados con eliminación en lote.</p></div>
+    <div class="feature-card"><div class="icon">📅</div><h3>Limpiar calendario</h3><p>Elimina eventos pasados, calendarios completos y entradas duplicadas con facilidad.</p></div>
+    <div class="feature-card"><div class="icon">📁</div><h3>Limpiar archivos</h3><p>Explora los archivos de tu dispositivo y elimina lo que no necesitas. Acceso completo a tu almacenamiento de documentos.</p></div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <h2>Preguntas frecuentes</h2>
+
+  <div class="faq-item open">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Están seguros mis datos? ¿CleanerPhone sube algo?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">Todo el procesamiento ocurre íntegramente en tu dispositivo. CleanerPhone nunca transmite tus contactos, fotos, correos, eventos del calendario o archivos a nuestros servidores. Tus datos permanecen en tu iPhone en todo momento. Para más detalles, consulta nuestra <a href="privacy-policy.html">Política de Privacidad</a>.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Cómo funciona la detección de contactos duplicados?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone analiza tu libreta de contactos en busca de duplicados usando dos métodos: <strong>coincidencia exacta</strong> (nombres o números de teléfono idénticos) y <strong>coincidencia aproximada</strong> (nombres similares, pequeñas diferencias ortográficas o datos de contacto compartidos). Puedes revisar cada grupo antes de fusionar, así mantienes el control total.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Qué proveedores de correo son compatibles?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone es compatible con <strong>Gmail</strong>, <strong>Outlook / Microsoft 365</strong> y <strong>iCloud Mail</strong>. Puedes conectar varias cuentas y gestionarlas desde una sola vista. La autenticación utiliza el flujo OAuth oficial de cada proveedor — tu contraseña nunca es vista ni almacenada por la aplicación.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Puedo recuperar los elementos que eliminé con CleanerPhone?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer"><strong>Fotos:</strong> Las fotos eliminadas van al álbum "Eliminadas recientemente" de tu iPhone y se pueden recuperar en un plazo de 30 días desde la app Fotos.<br><br><strong>Contactos:</strong> Los contactos eliminados pueden recuperarse a través de iCloud.com si tienes activada la sincronización de Contactos de iCloud (en un breve período).<br><br><strong>Correos:</strong> Los correos eliminados se mueven a la carpeta de Papelera de tu proveedor y normalmente se pueden recuperar desde allí.<br><br><strong>Eventos del calendario y archivos:</strong> Estas eliminaciones pueden ser permanentes. Siempre recomendamos revisar cuidadosamente tu selección antes de confirmar una eliminación masiva.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Por qué CleanerPhone necesita acceso a mis contactos / fotos / calendario?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">Cada permiso es necesario solo para la función que potencia. Por ejemplo, el acceso a Contactos es necesario para encontrar duplicados y eliminar entradas; el acceso a Fotos es necesario para mostrar y eliminar tus imágenes. Puedes conceder o revocar cada permiso individualmente en <strong>Ajustes &rsaquo; Privacidad y seguridad</strong> en tu iPhone. Las funciones sin el permiso correspondiente no estarán disponibles.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Cómo cancelo mi suscripción?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">Las suscripciones son gestionadas íntegramente por Apple. Para cancelar:<br><br>1. Abre la app <strong>Ajustes</strong> en tu iPhone.<br>2. Toca tu nombre en la parte superior &rarr; <strong>Suscripciones</strong>.<br>3. Busca <strong>CleanerPhone</strong> y toca <strong>Cancelar suscripción</strong>.<br><br>Mantendrás el acceso hasta el final del período de facturación actual. Para solicitudes de reembolso, contacta directamente con el Soporte de Apple.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">CleanerPhone no detecta mis duplicados / no funciona como se esperaba.<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">Prueba los siguientes pasos:<br><br>1. Asegúrate de que CleanerPhone tiene los permisos necesarios (revisa <strong>Ajustes &rsaquo; Privacidad y seguridad</strong>).<br>2. Cierra la aplicación forzosamente y vuelve a abrirla.<br>3. Reinicia tu iPhone y abre la app de nuevo.<br>4. Asegúrate de que tu iOS está actualizado.<br><br>Si el problema persiste, contáctanos en <a href="mailto:support@cleanerphone.app">support@cleanerphone.app</a> con una descripción de lo ocurrido y tu versión de iOS.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Cómo desconecto una cuenta de correo?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">Abre CleanerPhone y ve a la sección <strong>Correo</strong>. Toca la cuenta que quieres eliminar y selecciona <strong>Desconectar cuenta</strong>. Esto elimina el token de acceso de tu dispositivo. También puedes revocar el acceso en cualquier momento desde la configuración de seguridad de tu proveedor de correo (Google, Microsoft o Apple ID).</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Qué versión de iOS se requiere?<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="faq-answer">CleanerPhone requiere <strong>iOS 16.0 o posterior</strong>. Para la mejor experiencia, recomendamos mantener tu iPhone actualizado a la última versión de iOS.</div>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="contact-inner">
+    <h2>¿Necesitas más ayuda?</h2>
+    <p>Somos un equipo pequeño y leemos cada mensaje. Escríbenos y te responderemos lo antes posible.</p>
+    <div class="contact-options">
+      <div class="contact-option"><div class="icon">✉️</div><h3>Soporte por correo</h3><p>Envíanos un mensaje y responderemos en 1–2 días hábiles.</p><a href="mailto:support@cleanerphone.app">Enviar correo</a></div>
+      <div class="contact-option"><div class="icon">🔒</div><h3>Preguntas de privacidad</h3><p>Preguntas sobre tus datos o nuestras prácticas de privacidad.</p><a href="mailto:privacy@cleanerphone.app">Contactar privacidad</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 CleanerPhone. Todos los derechos reservados. &nbsp;&middot;&nbsp; <a href="privacy-policy.html">Política de Privacidad</a> &nbsp;&middot;&nbsp; <a href="support.html">Soporte</a></p>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    btn.closest('.faq-item').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
